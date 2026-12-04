@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QArt Company</title>
+<meta name="description" content="QArt Company is a Saudi company based in Riyadh that designs and develops mobile apps. Its first product is Quran Journey, a free app for memorizing the Quran.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#fbf8f3">
+<style>
+  :root {
+    --bg: #fbf8f3;
+    --card: #ffffff;
+    --ink: #3a2a1f;
+    --muted: #7a6a5c;
+    --gold: #b08d57;
+    --line: #ebe2d4;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  html[lang="ar"] body {
+    font-family: "Segoe UI", "Geeza Pro", Tahoma, -apple-system, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.9;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 22px 40px; }
+
+  /* Language switch */
+  .top { display: flex; justify-content: flex-end; }
+  .lang-btn {
+    font: inherit; font-size: 15px;
+    color: var(--ink); background: transparent;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 16px; cursor: pointer;
+  }
+  .lang-btn:hover { border-color: var(--gold); }
+
+  header { text-align: center; padding: 12px 0 8px; }
+  header img { width: min(300px, 72vw); height: auto; display: block; margin: 0 auto; }
+  h1 {
+    margin: 14px 0 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 34px;
+    letter-spacing: 0.5px;
+  }
+  .rule { width: 56px; height: 2px; background: var(--gold); margin: 14px auto 0; border: 0; }
+
+  section { margin-top: 34px; }
+  h2 {
+    font-size: 14px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--gold); margin: 0 0 10px;
+  }
+  html[lang="ar"] h2 { text-transform: none; letter-spacing: 0; font-size: 16px; }
+  p { margin: 0; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .product-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .product-name { font-family: Georgia, "Times New Roman", serif; font-size: 24px; }
+  .badge {
+    font-size: 13px; color: var(--gold);
+    border: 1px solid var(--gold); border-radius: 999px;
+    padding: 1px 12px;
+  }
+
+  dl { margin: 0; }
+  dt { font-size: 14px; color: var(--muted); }
+  dd { margin: 0 0 14px; }
+  dd:last-child { margin-bottom: 0; }
+  a { color: var(--ink); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+  html[lang="ar"] dd.ltr { text-align: right; }
+
+  footer {
+    margin-top: 44px; padding-top: 18px;
+    border-top: 1px solid var(--line);
+    text-align: center; font-size: 14px; color: var(--muted);
+  }
+
+  /* Only one language is shown at a time */
+  html[lang="en"] [lang="ar"], html[lang="ar"] [lang="en"] { display: none; }
+</style>
+<script>
+  // Arabic when the browser is set to Arabic, or with ?lang=ar; English otherwise.
+  (function () {
+    var q = new URLSearchParams(location.search).get('lang');
+    var ar = q ? q === 'ar' : /^ar\b/i.test(navigator.language || '');
+    if (ar) { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+  })();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <button class="lang-btn" type="button" onclick="switchLang()">
+      <span lang="en">العربية</span><span lang="ar">English</span>
+    </button>
+  </div>
+
+  <header>
+    <img src="logo.png" width="640" height="447" alt="QArt Company logo">
+    <h1 class="ltr" style="text-align:center">QArt Company</h1>
+    <hr class="rule">
+  </header>
+
+  <section>
+    <h2><span lang="en">About us</span><span lang="ar">من نحن</span></h2>
+    <p lang="en">QArt Company is a Saudi company based in Riyadh. We design and develop mobile apps, starting with apps that help people memorize the Holy Quran.</p>
+    <p lang="ar"><bdi>QArt Company</bdi> شركة سعودية مقرّها الرياض، تصمّم وتطوّر تطبيقات الجوال، وتبدأ بتطبيقات تساعد على حفظ القرآن الكريم.</p>
+  </section>
+
+  <section>
+    <h2><span lang="en">Our first product</span><span lang="ar">أول منتجاتنا</span></h2>
+    <div class="card">
+      <div class="product-head">
+        <span class="product-name ltr">Quran Journey</span>
+        <span class="badge"><span lang="en">Coming soon</span><span lang="ar">قريباً</span></span>
+      </div>
+      <p lang="en">A free app for memorizing the Quran.</p>
+      <p lang="ar">تطبيق مجاني لحفظ القرآن الكريم.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span lang="en">Contact</span><span lang="ar">تواصل معنا</span></h2>
+    <div class="card">
+      <dl>
+        <dt><span lang="en">Email</span><span lang="ar">البريد الإلكتروني</span></dt>
+        <!-- EMAIL: waiting for Wasem's OK (the Zoho mailbox on qart-sa.com is still being set up) -->
+        <dd class="ltr"><span style="border:1px dashed #c9a24a;background:#fff7dd;padding:1px 8px;border-radius:6px">EMAIL — pending</span></dd>
+
+        <dt><span lang="en">Address</span><span lang="ar">العنوان</span></dt>
+        <dd class="ltr">Umm Al Hamam, P.O. Box 94584 7001, Riyadh West, Umm Al Hamam, Saudi Arabia</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    <span lang="en">© 2026 QArt Company. All rights reserved.</span>
+    <span lang="ar">© 2026 <bdi>QArt Company</bdi>. جميع الحقوق محفوظة.</span>
+  </footer>
+
+</div>
+<script>
+  function switchLang() {
+    var h = document.documentElement;
+    var ar = h.lang !== 'ar';
+    h.lang = ar ? 'ar' : 'en';
+    h.dir = ar ? 'rtl' : 'ltr';
+  }
+</script>
+</body>
+</html>

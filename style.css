@@ -1,0 +1,116 @@
+:root {
+  --bg: #fbf8f3;
+  --card: #ffffff;
+  --ink: #3a2a1f;
+  --muted: #7a6a5c;
+  --gold: #b08d57;
+  --line: #ebe2d4;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+html[lang="ar"] body {
+  font-family: "Segoe UI", "Geeza Pro", Tahoma, -apple-system, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.9;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 20px 22px 40px; }
+
+/* Top bar: back link (privacy page) and language switch */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 40px; }
+.top .spacer { flex: 1; }
+.lang-btn {
+  font: inherit; font-size: 15px;
+  color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 16px; cursor: pointer;
+}
+.lang-btn:hover { border-color: var(--gold); }
+.back { font-size: 15px; }
+
+header { text-align: center; padding: 12px 0 8px; }
+header img { width: min(300px, 72vw); height: auto; display: block; margin: 0 auto; }
+.small-logo img { width: min(150px, 40vw); }
+h1 {
+  margin: 14px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+  font-size: 34px;
+  letter-spacing: 0.5px;
+}
+html[lang="ar"] h1.ar-title { font-family: inherit; font-weight: 600; font-size: 30px; letter-spacing: 0; }
+.rule { width: 56px; height: 2px; background: var(--gold); margin: 14px auto 0; border: 0; }
+
+section { margin-top: 34px; }
+h2 {
+  font-size: 14px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--gold); margin: 0 0 10px;
+}
+html[lang="ar"] h2 { text-transform: none; letter-spacing: 0; font-size: 16px; }
+p { margin: 0; }
+p + p, p + ul, ul + p { margin-top: 10px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+.product-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.product-name { font-family: Georgia, "Times New Roman", serif; font-size: 24px; }
+.badge {
+  font-size: 13px; color: var(--gold);
+  border: 1px solid var(--gold); border-radius: 999px;
+  padding: 1px 12px;
+}
+
+.features { list-style: none; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); }
+.features li { position: relative; padding-inline-start: 22px; margin-top: 12px; }
+.features li:first-child { margin-top: 0; }
+.features li::before {
+  content: ""; position: absolute; inset-inline-start: 2px; top: 0.7em;
+  width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+}
+.features b { font-weight: 600; }
+
+dl { margin: 0; }
+dt { font-size: 14px; color: var(--muted); }
+dd { margin: 0 0 14px; }
+dd:last-child { margin-bottom: 0; }
+a { color: var(--ink); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.nw { white-space: nowrap; }
+.addr { display: block; direction: ltr; text-align: right; margin: 4px 0; }
+html[lang="ar"] dd.ltr { text-align: right; }
+
+/* Privacy page */
+.draft {
+  margin-top: 16px;
+  background: #fff7dd; border: 1px dashed #c9a24a; border-radius: 10px;
+  padding: 10px 16px; font-size: 15px; text-align: center;
+}
+.meta { text-align: center; color: var(--muted); font-size: 15px; margin-top: 10px; }
+.policy section { margin-top: 28px; }
+.policy h2 { font-size: 15px; }
+html[lang="ar"] .policy h2 { font-size: 17px; }
+.policy ul { margin: 8px 0 0; padding-inline-start: 22px; }
+.policy li { margin-top: 6px; }
+
+footer {
+  margin-top: 44px; padding-top: 18px;
+  border-top: 1px solid var(--line);
+  text-align: center; font-size: 14px; color: var(--muted);
+}
+footer a { color: var(--muted); }
+footer .links { margin-bottom: 6px; }
+
+/* Only one language is shown at a time */
+html[lang="en"] [lang="ar"], html[lang="ar"] [lang="en"] { display: none; }
